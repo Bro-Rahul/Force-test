@@ -66,6 +66,7 @@ const Navbar = () => {
               <div className="absolute top-full right-0 mt-2 bg-card border border-border rounded-lg py-2 min-w-[180px] shadow-xl">
                 {moreLinks.map((link) => (
                   <Link
+                    id="navigation_link"
                     key={link.to}
                     href={link.to}
                     className={`block px-4 py-2 text-sm hover:text-primary hover:bg-secondary transition-colors ${isActive(link.to) ? "text-primary" : "text-muted-foreground"

@@ -139,12 +139,15 @@ const Index = () => {
           <p className="inline-flex font-heading tracking-wider capitalize text-lg md:text-xl max-w-2xl mx-auto mb-10 text-muted-foreground">
             From First Registration To Final Trophy</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/quote" className="inline-flex items-center justify-center gap-2 bg-gradient-brand px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-primary-foreground hover:opacity-90 transition-opacity">
-              Plan Your Event <ArrowRight size={16} />
+
+            <Link id="plan-events" href="/quote" className="inline-flex items-center justify-center gap-2 bg-gradient-brand px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-primary-foreground hover:opacity-90 transition-opacity">
+              Plan Your Event <ArrowRight id="plan-events" size={16} />
             </Link>
-            <Link href="/services" className="inline-flex items-center justify-center gap-2 border border-border px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-foreground hover:bg-secondary transition-colors">
+
+            <Link id="view-service" href="/services" className="inline-flex items-center justify-center gap-2 border border-border px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-foreground hover:bg-secondary transition-colors">
               View Services
             </Link>
+
           </div>
         </div>
       </section>

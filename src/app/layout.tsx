@@ -6,7 +6,7 @@ import SplashScreen from "@/components/SplashScreen";
 import { Providers } from "@/components/Providers";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import "./globals.css";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { GoogleTagManager, sendGTMEvent } from "@next/third-parties/google";
 
 
 const SITE_URL = "https://forcesportsunited.com";
