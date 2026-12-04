@@ -34,3 +34,6 @@ scripts/
 # OpenNext / Cloudflare
 .open-next
 .dev.vars
+.wrangler.jsonc
+playwright.config.ts
+postcss.config.ts

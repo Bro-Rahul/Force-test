@@ -5,11 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build --openNextConfigPath=opennext.cloudflare.ts",
-    "build:next": "next build",
-    "preview": "opennextjs-cloudflare build --openNextConfigPath=opennext.cloudflare.ts && opennextjs-cloudflare preview --openNextConfigPath=opennext.cloudflare.ts",
-    "deploy": "opennextjs-cloudflare build --openNextConfigPath=opennext.cloudflare.ts && node tools/fix-cf-sockets.mjs && wrangler deploy",
-    "upload": "opennextjs-cloudflare build --openNextConfigPath=opennext.cloudflare.ts && opennextjs-cloudflare upload --openNextConfigPath=opennext.cloudflare.ts",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
