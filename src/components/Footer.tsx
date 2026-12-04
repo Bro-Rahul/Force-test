@@ -66,6 +66,7 @@ const Footer = () => {
               <div className="space-y-2">
                 {section.links.map((link) => (
                   <Link
+                    id="navigation_link"
                     key={link.to}
                     href={link.to}
                     className={`block text-sm transition-colors ${isActive(link.to) ? "text-primary font-medium" : "text-muted-foreground hover:text-primary"

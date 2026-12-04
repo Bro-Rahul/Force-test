@@ -259,7 +259,7 @@ const Index = () => {
           <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
             Whether it's a local box cricket match or a multi-city league — we make it happen.
           </p>
-          <Link href="/quote" className="inline-flex items-center gap-2 bg-background px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-foreground hover:bg-background/90 transition-colors">
+          <Link id="plan-events" href="/quote" className="inline-flex items-center gap-2 bg-background px-8 py-4 rounded font-heading text-sm tracking-wider uppercase text-foreground hover:bg-background/90 transition-colors">
             Get a Free Quote <ArrowRight size={16} />
           </Link>
         </div>
