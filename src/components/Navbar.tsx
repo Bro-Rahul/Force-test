@@ -80,6 +80,7 @@ const Navbar = () => {
           </div>
 
           <Link
+            id="navigation_link"
             href="/quote"
             className="bg-gradient-brand px-5 py-2.5 rounded font-heading text-xs tracking-wider uppercase text-primary-foreground hover:opacity-90 transition-opacity"
           >

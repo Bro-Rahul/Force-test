@@ -16,6 +16,7 @@ import { YPL_ALBUM_NAME, YPL_PHOTO_FILES, YPL_PHOTOS, YPL_R2_FILES, YPL_R2_FOLDE
 import { GPL_ALBUM_NAME, GPL_PHOTOS, GPL_R2_FILES, GPL_R2_FOLDER } from "@/data/gpl";
 import { MONSOON_CUP_ALBUM_NAME, MONSOON_CUP_PHOTOS, MONSOON_CUP_R2_FILES, MONSOON_CUP_R2_FOLDER } from "@/data/monsoon-cup";
 import { ASSL_ALBUM_NAME, ASSL_CAROUSEL_FILES, ASSL_R2_FILES, ASSL_R2_FOLDER } from "@/data/assl";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 type YouTubeLink = { title: string; url: string };
 
@@ -255,7 +256,13 @@ export default function MediaGallery() {
           <div
             key={album.id}
             className="bg-card border border-border rounded-lg overflow-hidden hover:border-primary transition-colors cursor-pointer group flex flex-col h-full"
-            onClick={() => setSelectedAlbum(album)}
+            onClick={() => {
+              sendGTMEvent({
+                event: "album_view",
+                album_name: album.name
+              })
+              setSelectedAlbum(album)
+            }}
           >
             <div className="aspect-[4/3] w-full overflow-hidden relative pointer-events-none">
               {album.r2Folder ? (
@@ -294,6 +301,14 @@ export default function MediaGallery() {
       const prefix = isVideo ? 'video' : 'photo';
       let ext = url.split('.').pop() || 'jpg';
       ext = ext.split('?')[0];
+
+      sendGTMEvent({
+        event: "media_download",
+        media_type: prefix,
+        media_url: url,
+        media_title: selectedAlbum.name,
+        media_description: `Downloaded ${url} from ${selectedAlbum.name}`
+      })
 
       const fileHandle = await (window as any).showSaveFilePicker({
         suggestedName: `${selectedAlbum?.name.replace(/\s+/g, '-')}-${prefix}.${ext}`,
@@ -371,12 +386,22 @@ export default function MediaGallery() {
                       <div className="p-2 sm:p-3 bg-card border-t border-border flex gap-1.5 sm:gap-2">
                         <button
                           id="view_image"
-                          onClick={() => window.open((src as any).src || src, '_blank')}
+                          onClick={() => {
+                            sendGTMEvent({
+                              event: "media_views",
+                              media_type: "photo",
+                              media_url: (src as any).src || src,
+                              media_title: selectedAlbum.name,
+                              media_description: `Viewing ${(src as any).src || src} from ${selectedAlbum.name}`
+                            })
+                            window.open((src as any).src || src, '_blank')
+                          }}
                           className="flex-1 bg-secondary text-foreground py-2.5 px-1 rounded font-heading text-[10px] sm:text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors min-w-0"
                           title="View Image in New Tab"
                         >
                           <span className="truncate">View</span>
                         </button>
+
                         <button
                           id="download_image"
                           onClick={(e) => handleSingleDownload((src as any).src || src, e)}
