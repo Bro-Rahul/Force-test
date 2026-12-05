@@ -5,6 +5,7 @@ import Layout from "@/components/Layout";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { submitWebsiteForm } from "@/lib/submit-website-form";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const eventTypes = ["Box Cricket", "Cricket League", "Corporate Tournament", "Marathon", "Multi-Sport Event", "Other"];
 
@@ -17,24 +18,13 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitWebsiteForm({
-        localApiPath: "/api/contact",
-        localInit: {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        },
-        fields: {
-          _subject: `Force Sports United — New contact enquiry from ${form.name}`,
-          Name: form.name,
-          Email: form.email,
-          Phone: form.phone,
-          Company: form.company,
-          "Event type": form.eventType,
-          Budget: form.budget,
-          Message: form.message,
-        },
-      });
+      sendGTMEvent({
+        event: "contact_form",
+        name: form.name,
+        event_type: form.eventType,
+        budget: form.budget,
+        company: form.company
+      })
       toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
       setForm({ name: "", company: "", email: "", phone: "", eventType: "", budget: "", message: "" });
     } catch {
@@ -82,7 +72,7 @@ const Contact = () => {
             </a>
           </div>
 
-          <form onSubmit={handleSubmit} className="lg:col-span-3 space-y-5 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <form id="contact-form" onSubmit={handleSubmit} className="lg:col-span-3 space-y-5 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <label className="block text-xs font-heading tracking-wider uppercase mb-2">Name *</label>

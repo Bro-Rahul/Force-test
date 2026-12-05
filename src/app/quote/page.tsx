@@ -5,6 +5,7 @@ import Layout from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
 import { submitWebsiteForm } from "@/lib/submit-website-form";
 import { ArrowRight, CheckCircle } from "lucide-react";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const eventTypes = ["Box Cricket", "Cricket League", "Corporate Tournament", "Marathon / Run", "Multi-Sport Event", "Custom Event"];
 const addOns = ["Live Streaming", "Professional Umpires", "Scoring (CricHeroes)", "Commentary", "Branding & Decor", "Jerseys & Kits", "Photography & Video", "Trophies & Awards"];
@@ -29,27 +30,38 @@ const Quote = () => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await submitWebsiteForm({
-        localApiPath: "/api/quote",
-        localInit: {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        },
-        fields: {
-          _subject: `Force Sports United — New quote request from ${form.name}`,
-          Name: form.name,
-          Email: form.email,
-          Phone: form.phone,
-          Company: form.company,
-          "Event type": form.eventType,
-          Teams: form.teams,
-          Location: form.location,
-          Dates: [form.dateStart, form.dateEnd].filter(Boolean).join(" to "),
-          "Add-ons": form.addOns.join(", "),
-          Message: form.details,
-        },
-      });
+      // await submitWebsiteForm({
+      //   localApiPath: "/api/quote",
+      //   localInit: {
+      //     method: "POST",
+      //     headers: { "Content-Type": "application/json" },
+      //     body: JSON.stringify(form),
+      //   },
+      //   fields: {
+      //     _subject: `Force Sports United — New quote request from ${form.name}`,
+      //     Name: form.name,
+      //     Email: form.email,
+      //     Phone: form.phone,
+      //     Company: form.company,
+      //     "Event type": form.eventType,
+      //     Teams: form.teams,
+      //     Location: form.location,
+      //     Dates: [form.dateStart, form.dateEnd].filter(Boolean).join(" to "),
+      //     "Add-ons": form.addOns.join(", "),
+      //     Message: form.details,
+      //   },
+      // });
+      sendGTMEvent({
+        event: "quote_form",
+        name: form.name,
+        company: form.company,
+        event_type: form.eventType,
+        number_of_teams: form.teams,
+        start_date: form.dateStart,
+        end_date: form.dateEnd,
+        location: form.location,
+        add_ons: form.addOns.join("\n")
+      })
       toast({ title: "Quote request submitted!", description: "Our team will reach out within 24 hours with a custom proposal." });
       setForm({ name: "", email: "", phone: "", company: "", eventType: "", teams: "", location: "", dateStart: "", dateEnd: "", addOns: [], details: "" });
     } catch {
@@ -75,7 +87,7 @@ const Quote = () => {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+          <form id="quote-form" onSubmit={handleSubmit} className="space-y-6 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
             {/* Contact Info */}
             <div className="bg-card border border-border rounded-lg p-6">
               <h2 className="font-heading text-lg font-bold mb-4">Your Details</h2>
@@ -142,8 +154,8 @@ const Quote = () => {
                     type="button"
                     onClick={() => toggleAddOn(addon)}
                     className={`flex items-center gap-2 text-left text-sm px-3 py-2.5 rounded border transition-colors ${form.addOns.includes(addon)
-                        ? "border-primary bg-primary/10 text-foreground"
-                        : "border-border bg-secondary text-muted-foreground hover:border-primary/50"
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border bg-secondary text-muted-foreground hover:border-primary/50"
                       }`}
                   >
                     <CheckCircle size={14} className={form.addOns.includes(addon) ? "text-primary" : "text-muted-foreground/40"} />
