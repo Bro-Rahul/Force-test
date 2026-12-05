@@ -291,24 +291,27 @@ export default function MediaGallery() {
 
   const handleSingleDownload = async (url: string, e: React.MouseEvent) => {
     e.preventDefault();
+
+    const isVideo = url.toLowerCase().includes('.mp4') || url.toLowerCase().includes('.mov') || url.toLowerCase().includes('.webm');
+    const prefix = isVideo ? 'video' : 'photo';
+
+    sendGTMEvent({
+      event: "media_download",
+      media_type: prefix,
+      media_url: url,
+      media_title: selectedAlbum.name,
+      media_description: `Downloading ${url} from ${selectedAlbum.name}`
+    });
+
     if (!('showSaveFilePicker' in window)) {
       window.open(url, '_blank');
       return;
     }
 
     try {
-      const isVideo = url.toLowerCase().includes('.mp4') || url.toLowerCase().includes('.mov') || url.toLowerCase().includes('.webm');
-      const prefix = isVideo ? 'video' : 'photo';
+
       let ext = url.split('.').pop() || 'jpg';
       ext = ext.split('?')[0];
-
-      sendGTMEvent({
-        event: "media_download",
-        media_type: prefix,
-        media_url: url,
-        media_title: selectedAlbum.name,
-        media_description: `Downloaded ${url} from ${selectedAlbum.name}`
-      })
 
       const fileHandle = await (window as any).showSaveFilePicker({
         suggestedName: `${selectedAlbum?.name.replace(/\s+/g, '-')}-${prefix}.${ext}`,
