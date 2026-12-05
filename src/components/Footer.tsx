@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const footerSections = [
   {
@@ -32,10 +33,49 @@ const footerSections = [
     ],
   },
 ];
+const socialLinks = [
+  {
+    platform: 'instagram',
+    url: 'https://www.instagram.com/forcesportsunited?igsh=MXdwZ2l3eTN2dmJoZg==',
+    label: 'Instagram',
+    Icon: Instagram,
+  },
+  {
+    platform: 'linkedin',
+    url: 'https://in.linkedin.com/company/force-sports-united',
+    label: 'LinkedIn',
+    Icon: Linkedin,
+  },
+  {
+    platform: 'twitter',
+    url: 'https://x.com/ForceSportsUtd?s=20',
+    label: 'Twitter',
+    Icon: Twitter,
+  },
+  {
+    platform: 'youtube',
+    url: 'https://www.youtube.com/@ForceSportsUnited',
+    label: 'YouTube',
+    Icon: Youtube,
+  },
+]
 
 const Footer = () => {
   const pathname = usePathname();
   const isActive = (path: string) => pathname === path;
+
+  const handleSocialClicks = (
+    platform: string,
+    url: string,
+    location: string
+  ) => {
+    sendGTMEvent({
+      event: 'social_link_click',
+      social_platform: platform,
+      social_url: url,
+      link_location: location,
+    })
+  }
 
   return (
     <footer className="bg-background border-t border-border">
@@ -54,10 +94,21 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-4 mt-8 text-muted-foreground">
-              <a id="social_links" href="https://www.instagram.com/forcesportsunited?igsh=MXdwZ2l3eTN2dmJoZg==" target="_blank" rel="noopener noreferrer" className="bg-[#1a1a1a] p-2.5 rounded-md hover:bg-primary/20 hover:text-primary transition-all duration-300" aria-label="Instagram"><Instagram size={18} /></a>
-              <a id="social_links" href="https://in.linkedin.com/company/force-sports-united" target="_blank" rel="noopener noreferrer" className="bg-[#1a1a1a] p-2.5 rounded-md hover:bg-primary/20 hover:text-primary transition-all duration-300" aria-label="LinkedIn"><Linkedin size={18} /></a>
-              <a id="social_links" href="https://x.com/ForceSportsUtd?s=20" target="_blank" rel="noopener noreferrer" className="bg-[#1a1a1a] p-2.5 rounded-md hover:bg-primary/20 hover:text-primary transition-all duration-300" aria-label="Twitter"><Twitter size={18} /></a>
-              <a id="social_links" href="https://www.youtube.com/@ForceSportsUnited" target="_blank" rel="noopener noreferrer" className="bg-[#1a1a1a] p-2.5 rounded-md hover:bg-primary/20 hover:text-primary transition-all duration-300" aria-label="YouTube"><Youtube size={18} /></a>
+              {socialLinks.map(({ platform, url, label, Icon }) => (
+                <a
+                  key={platform}
+                  onClick={() =>
+                    handleSocialClicks(platform, url, 'footer')
+                  }
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#1a1a1a] p-2.5 rounded-md hover:bg-primary/20 hover:text-primary transition-all duration-300"
+                  aria-label={label}
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
           {footerSections.map((section) => (
