@@ -70,7 +70,7 @@ const Footer = () => {
     location: string
   ) => {
     sendGTMEvent({
-      event: 'social_link_click',
+      event: 'custome_social_link_click',
       social_platform: platform,
       social_url: url,
       link_location: location,
